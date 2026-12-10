@@ -1,0 +1,206 @@
+{
+ "issues": [
+  {
+   "id": "OPS-101",
+   "area": "Checkout",
+   "title": "Totals round wrong for multi-currency carts",
+   "type": "bug",
+   "status": "open",
+   "labels": [
+    "needs-triage"
+   ],
+   "body": "When a cart mixes INR and USD line items the order total is off by a few paise because we round each line then sum. Reported by the support team, seen on production. Reported by the support team, seen on production. ",
+   "comments": [
+    {
+     "author": "support",
+     "text": "Customer report attached, happens for several accounts."
+    },
+    {
+     "author": "triage-agent",
+     "text": "Rounding bug confirmed."
+    },
+    {
+     "author": "triage-agent",
+     "text": "Triage: Multi-currency totals are inaccurate because line items are rounded before aggregation; investigate currency-aware precision and round only at the appropriate total boundary."
+    }
+   ]
+  },
+  {
+   "id": "OPS-102",
+   "area": "Checkout",
+   "title": "Guest checkout loses cart on refresh",
+   "type": "bug",
+   "status": "open",
+   "labels": [],
+   "body": "Cart is stored in memory only for guests, so a refresh clears it. Logged-in users are fine. Reported by the support team, seen on production. Reported by the support team, seen on production. Reported by the support team, seen on production. ",
+   "comments": [
+    {
+     "author": "support",
+     "text": "Customer report attached, happens for several accounts."
+    }
+   ]
+  },
+  {
+   "id": "OPS-103",
+   "area": "Checkout",
+   "title": "Payment retry double-charges on timeout",
+   "type": "bug",
+   "status": "open",
+   "labels": [
+    "mobile"
+   ],
+   "body": "If the gateway times out and the user retries, we create a second authorisation. Reported by the support team, seen on production. ",
+   "comments": [
+    {
+     "author": "support",
+     "text": "Customer report attached, happens for several accounts."
+    }
+   ]
+  },
+  {
+   "id": "OPS-104",
+   "area": "Auth",
+   "title": "Session cookie not cleared on logout in Safari",
+   "type": "bug",
+   "status": "triaged",
+   "labels": [],
+   "body": "Logout deletes the cookie without the SameSite attribute, so Safari keeps the old session. Reported by the support team, seen on production. ",
+   "comments": [
+    {
+     "author": "support",
+     "text": "Customer report attached, happens for several accounts."
+    }
+   ]
+  },
+  {
+   "id": "OPS-105",
+   "area": "Auth",
+   "title": "Magic link expires after 2 minutes",
+   "type": "bug",
+   "status": "open",
+   "labels": [
+    "auth"
+   ],
+   "body": "Users on slow connections report the link is already expired. Reported by the support team, seen on production. ",
+   "comments": [
+    {
+     "author": "support",
+     "text": "Customer report attached, happens for several accounts."
+    }
+   ]
+  },
+  {
+   "id": "OPS-106",
+   "area": "Auth",
+   "title": "Password reset accepts reused password",
+   "type": "feature",
+   "status": "open",
+   "labels": [],
+   "body": "No history check, users can set the same password again. Reported by the support team, seen on production. Reported by the support team, seen on production. Reported by the support team, seen on production. ",
+   "comments": [
+    {
+     "author": "support",
+     "text": "Customer report attached, happens for several accounts."
+    }
+   ]
+  },
+  {
+   "id": "OPS-107",
+   "area": "Search",
+   "title": "Search ignores synonyms for 't-shirt'",
+   "type": "bug",
+   "status": "in progress",
+   "labels": [],
+   "body": "Querying 'tshirt' or 'tee' returns nothing even though the catalogue has matches. Reported by the support team, seen on production. Reported by the support team, seen on production. Reported by the support team, seen on production. ",
+   "comments": [
+    {
+     "author": "support",
+     "text": "Customer report attached, happens for several accounts."
+    }
+   ]
+  },
+  {
+   "id": "OPS-108",
+   "area": "Search",
+   "title": "Facet counts drift after filtering",
+   "type": "bug",
+   "status": "open",
+   "labels": [],
+   "body": "Counts are computed before the filter is applied so they overstate results. Reported by the support team, seen on production. Reported by the support team, seen on production. Reported by the support team, seen on production. ",
+   "comments": [
+    {
+     "author": "support",
+     "text": "Customer report attached, happens for several accounts."
+    }
+   ]
+  },
+  {
+   "id": "OPS-109",
+   "area": "Billing",
+   "title": "Invoice PDF missing GST number",
+   "type": "bug",
+   "status": "triaged",
+   "labels": [],
+   "body": "GSTIN is blank on invoices generated after the September migration. Reported by the support team, seen on production. Reported by the support team, seen on production. Reported by the support team, seen on production. ",
+   "comments": [
+    {
+     "author": "support",
+     "text": "Customer report attached, happens for several accounts."
+    }
+   ]
+  },
+  {
+   "id": "OPS-110",
+   "area": "Billing",
+   "title": "Dunning emails sent twice",
+   "type": "bug",
+   "status": "triaged",
+   "labels": [
+    "needs-triage"
+   ],
+   "body": "The retry job and the webhook both trigger the dunning email. Reported by the support team, seen on production. ",
+   "comments": [
+    {
+     "author": "support",
+     "text": "Customer report attached, happens for several accounts."
+    }
+   ]
+  },
+  {
+   "id": "OPS-111",
+   "area": "Notifications",
+   "title": "Push notifications silent on Android 14",
+   "type": "bug",
+   "status": "open",
+   "labels": [
+    "regression",
+    "payments"
+   ],
+   "body": "We use the legacy channel id, which Android 14 mutes by default. Reported by the support team, seen on production. Reported by the support team, seen on production. ",
+   "comments": [
+    {
+     "author": "support",
+     "text": "Customer report attached, happens for several accounts."
+    }
+   ]
+  },
+  {
+   "id": "OPS-112",
+   "area": "Notifications",
+   "title": "Digest email includes archived projects",
+   "type": "bug",
+   "status": "open",
+   "labels": [
+    "needs-triage",
+    "mobile"
+   ],
+   "body": "The digest query does not filter archived projects. Reported by the support team, seen on production. Reported by the support team, seen on production. ",
+   "comments": [
+    {
+     "author": "support",
+     "text": "Customer report attached, happens for several accounts."
+    }
+   ]
+  }
+ ]
+}
