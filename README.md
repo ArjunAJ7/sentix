@@ -29,7 +29,6 @@ triage comment. It acts through tools by replying with a single JSON object per 
 | `tools.py` | the four tools over `data/issues.json`, plus the compact projections v2 uses |
 | `measure.py` | the controlled comparison of full vs compact tool payloads (nothing sent to Sentry) |
 | `data/issues.json` | 12 synthetic issues for the demo |
-| `docs/` | screenshots used in the write-up |
 
 ## Setup
 
